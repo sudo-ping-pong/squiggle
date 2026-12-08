@@ -1,0 +1,79 @@
+@font-face { font-family: "Squiggle Hand"; src: url(hand.ttf) format("truetype"); font-display: block; }
+
+/* The app's colours: daylight on cream paper, and the same page under a desk lamp. */
+:root {
+  --desk: #ddcfae; --paper: #f4eedc; --ink: #3d3b38; --faded: #77726a; --rule: rgba(157,182,212,.6);
+  --margin-ink: rgba(217,120,107,.8); --red: #c8473c; --hole: #aa9d80; --sticky: #f9e48c;
+  --underline: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww%2Ew3%2Eorg%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%208%2E0%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M2%2E0%204%2E9L3%2E3%204%2E9L5%2E0%204%2E9L6%2E8%204%2E9L9%2E0%204%2E9L11%2E3%204%2E9L13%2E7%204%2E9L16%2E3%204%2E9L19%2E0%204%2E9L21%2E7%204%2E9L24%2E4%204%2E9L27%2E1%204%2E9L29%2E7%204%2E9L32%2E3%204%2E9L34%2E7%204%2E9L37%2E0%204%2E8L39%2E3%204%2E8L41%2E7%204%2E8L44%2E0%204%2E7L46%2E3%204%2E7L48%2E7%204%2E6L51%2E0%204%2E6L53%2E3%204%2E5L55%2E7%204%2E5L58%2E0%204%2E4L60%2E3%204%2E4L62%2E7%204%2E3L65%2E0%204%2E3L67%2E3%204%2E2L69%2E7%204%2E2L72%2E0%204%2E2L74%2E3%204%2E1L76%2E7%204%2E1L79%2E0%204%2E1L81%2E3%204%2E1L83%2E7%204%2E0L86%2E0%204%2E0L88%2E3%204%2E0L90%2E7%204%2E0L93%2E0%203%2E9L95%2E3%203%2E9L97%2E7%203%2E9L100%2E0%203%2E9L102%2E3%203%2E9L104%2E7%203%2E9L107%2E0%203%2E9L109%2E3%203%2E9L111%2E7%204%2E0L114%2E0%204%2E0L116%2E3%204%2E0L118%2E7%204%2E0L121%2E0%204%2E0L123%2E3%204%2E0L125%2E7%204%2E1L128%2E0%204%2E1L130%2E3%204%2E1L132%2E7%204%2E1L135%2E0%204%2E0L137%2E3%204%2E0L139%2E7%204%2E0L142%2E0%203%2E9L144%2E3%203%2E9L146%2E7%203%2E9L149%2E0%203%2E8L151%2E3%203%2E8L153%2E7%203%2E7L156%2E0%203%2E7L158%2E3%203%2E7L160%2E7%203%2E6L163%2E0%203%2E6L165%2E3%203%2E6L167%2E7%203%2E6L170%2E3%203%2E6L172%2E9%203%2E6L175%2E6%203%2E7L178%2E3%203%2E7L181%2E0%203%2E7L183%2E7%203%2E8L186%2E3%203%2E8L188%2E7%203%2E9L191%2E0%203%2E9L193%2E2%203%2E9L195%2E0%204%2E0L196%2E7%204%2E0L198%2E0%204%2E0%27%20fill%3D%27none%27%20stroke%3D%27%23c8473c%27%20stroke%2Dwidth%3D%271%2E8%27%20stroke%2Dopacity%3D%270%2E8%27%20stroke%2Dlinecap%3D%27round%27%20vector%2Deffect%3D%27non%2Dscaling%2Dstroke%27%2F%3E%3C%2Fsvg%3E"); --highlight: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww%2Ew3%2Eorg%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%2032%2E0%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M5%2E0%2018%2E7L6%2E4%2018%2E6L8%2E1%2018%2E5L10%2E2%2018%2E3L12%2E4%2018%2E2L14%2E9%2018%2E0L17%2E5%2017%2E8L20%2E2%2017%2E6L23%2E1%2017%2E5L25%2E9%2017%2E3L28%2E7%2017%2E2L31%2E5%2017%2E0L34%2E1%2016%2E9L36%2E7%2016%2E9L39%2E1%2016%2E9L41%2E5%2016%2E9L44%2E0%2016%2E9L46%2E4%2017%2E0L48%2E9%2017%2E1L51%2E3%2017%2E2L53%2E7%2017%2E3L56%2E2%2017%2E4L58%2E6%2017%2E5L61%2E0%2017%2E6L63%2E5%2017%2E6L65%2E9%2017%2E7L68%2E3%2017%2E7L70%2E8%2017%2E6L73%2E2%2017%2E5L75%2E7%2017%2E4L78%2E1%2017%2E3L80%2E5%2017%2E2L83%2E0%2017%2E0L85%2E4%2016%2E9L87%2E8%2016%2E7L90%2E3%2016%2E6L92%2E7%2016%2E4L95%2E1%2016%2E2L97%2E6%2016%2E1L100%2E0%2015%2E9L102%2E4%2015%2E8L104%2E9%2015%2E6L107%2E3%2015%2E5L109%2E7%2015%2E3L112%2E2%2015%2E1L114%2E6%2014%2E9L117%2E0%2014%2E8L119%2E5%2014%2E6L121%2E9%2014%2E4L124%2E3%2014%2E3L126%2E8%2014%2E2L129%2E2%2014%2E1L131%2E6%2014%2E1L134%2E1%2014%2E0L136%2E5%2014%2E0L139%2E0%2014%2E0L141%2E4%2014%2E1L143%2E8%2014%2E1L146%2E3%2014%2E2L148%2E7%2014%2E2L151%2E1%2014%2E3L153%2E6%2014%2E4L156%2E0%2014%2E5L158%2E5%2014%2E6L160%2E9%2014%2E7L163%2E3%2014%2E8L165%2E9%2014%2E9L168%2E5%2015%2E0L171%2E3%2015%2E2L174%2E1%2015%2E3L177%2E0%2015%2E5L179%2E8%2015%2E7L182%2E5%2015%2E8L185%2E1%2016%2E0L187%2E6%2016%2E2L189%2E9%2016%2E3L191%2E9%2016%2E4L193%2E6%2016%2E5L195%2E0%2016%2E6%27%20fill%3D%27none%27%20stroke%3D%27%23f7dc5e%27%20stroke%2Dwidth%3D%2722%2E0%27%20stroke%2Dopacity%3D%270%2E8%27%20stroke%2Dlinecap%3D%27round%27%2F%3E%3C%2Fsvg%3E");
+  --margin-x: 58px; --text-x: 78px; --end: 34px; --hole-x: 17px; --size: 29px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --desk: #171412; --paper: #2a2521; --ink: #eee5cf; --faded: #a89f8c; --rule: rgba(108,127,150,.55);
+    --margin-ink: rgba(184,102,92,.8); --red: #e0655a; --hole: #120f0d; --sticky: #e6cd6a;
+    --underline: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww%2Ew3%2Eorg%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%208%2E0%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M2%2E0%204%2E9L3%2E3%204%2E9L5%2E0%204%2E9L6%2E8%204%2E9L9%2E0%204%2E9L11%2E3%204%2E9L13%2E7%204%2E9L16%2E3%204%2E9L19%2E0%204%2E9L21%2E7%204%2E9L24%2E4%204%2E9L27%2E1%204%2E9L29%2E7%204%2E9L32%2E3%204%2E9L34%2E7%204%2E9L37%2E0%204%2E8L39%2E3%204%2E8L41%2E7%204%2E8L44%2E0%204%2E7L46%2E3%204%2E7L48%2E7%204%2E6L51%2E0%204%2E6L53%2E3%204%2E5L55%2E7%204%2E5L58%2E0%204%2E4L60%2E3%204%2E4L62%2E7%204%2E3L65%2E0%204%2E3L67%2E3%204%2E2L69%2E7%204%2E2L72%2E0%204%2E2L74%2E3%204%2E1L76%2E7%204%2E1L79%2E0%204%2E1L81%2E3%204%2E1L83%2E7%204%2E0L86%2E0%204%2E0L88%2E3%204%2E0L90%2E7%204%2E0L93%2E0%203%2E9L95%2E3%203%2E9L97%2E7%203%2E9L100%2E0%203%2E9L102%2E3%203%2E9L104%2E7%203%2E9L107%2E0%203%2E9L109%2E3%203%2E9L111%2E7%204%2E0L114%2E0%204%2E0L116%2E3%204%2E0L118%2E7%204%2E0L121%2E0%204%2E0L123%2E3%204%2E0L125%2E7%204%2E1L128%2E0%204%2E1L130%2E3%204%2E1L132%2E7%204%2E1L135%2E0%204%2E0L137%2E3%204%2E0L139%2E7%204%2E0L142%2E0%203%2E9L144%2E3%203%2E9L146%2E7%203%2E9L149%2E0%203%2E8L151%2E3%203%2E8L153%2E7%203%2E7L156%2E0%203%2E7L158%2E3%203%2E7L160%2E7%203%2E6L163%2E0%203%2E6L165%2E3%203%2E6L167%2E7%203%2E6L170%2E3%203%2E6L172%2E9%203%2E6L175%2E6%203%2E7L178%2E3%203%2E7L181%2E0%203%2E7L183%2E7%203%2E8L186%2E3%203%2E8L188%2E7%203%2E9L191%2E0%203%2E9L193%2E2%203%2E9L195%2E0%204%2E0L196%2E7%204%2E0L198%2E0%204%2E0%27%20fill%3D%27none%27%20stroke%3D%27%23e0655a%27%20stroke%2Dwidth%3D%271%2E8%27%20stroke%2Dopacity%3D%270%2E8%27%20stroke%2Dlinecap%3D%27round%27%20vector%2Deffect%3D%27non%2Dscaling%2Dstroke%27%2F%3E%3C%2Fsvg%3E"); --highlight: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww%2Ew3%2Eorg%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%2032%2E0%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M5%2E0%2018%2E7L6%2E4%2018%2E6L8%2E1%2018%2E5L10%2E2%2018%2E3L12%2E4%2018%2E2L14%2E9%2018%2E0L17%2E5%2017%2E8L20%2E2%2017%2E6L23%2E1%2017%2E5L25%2E9%2017%2E3L28%2E7%2017%2E2L31%2E5%2017%2E0L34%2E1%2016%2E9L36%2E7%2016%2E9L39%2E1%2016%2E9L41%2E5%2016%2E9L44%2E0%2016%2E9L46%2E4%2017%2E0L48%2E9%2017%2E1L51%2E3%2017%2E2L53%2E7%2017%2E3L56%2E2%2017%2E4L58%2E6%2017%2E5L61%2E0%2017%2E6L63%2E5%2017%2E6L65%2E9%2017%2E7L68%2E3%2017%2E7L70%2E8%2017%2E6L73%2E2%2017%2E5L75%2E7%2017%2E4L78%2E1%2017%2E3L80%2E5%2017%2E2L83%2E0%2017%2E0L85%2E4%2016%2E9L87%2E8%2016%2E7L90%2E3%2016%2E6L92%2E7%2016%2E4L95%2E1%2016%2E2L97%2E6%2016%2E1L100%2E0%2015%2E9L102%2E4%2015%2E8L104%2E9%2015%2E6L107%2E3%2015%2E5L109%2E7%2015%2E3L112%2E2%2015%2E1L114%2E6%2014%2E9L117%2E0%2014%2E8L119%2E5%2014%2E6L121%2E9%2014%2E4L124%2E3%2014%2E3L126%2E8%2014%2E2L129%2E2%2014%2E1L131%2E6%2014%2E1L134%2E1%2014%2E0L136%2E5%2014%2E0L139%2E0%2014%2E0L141%2E4%2014%2E1L143%2E8%2014%2E1L146%2E3%2014%2E2L148%2E7%2014%2E2L151%2E1%2014%2E3L153%2E6%2014%2E4L156%2E0%2014%2E5L158%2E5%2014%2E6L160%2E9%2014%2E7L163%2E3%2014%2E8L165%2E9%2014%2E9L168%2E5%2015%2E0L171%2E3%2015%2E2L174%2E1%2015%2E3L177%2E0%2015%2E5L179%2E8%2015%2E7L182%2E5%2015%2E8L185%2E1%2016%2E0L187%2E6%2016%2E2L189%2E9%2016%2E3L191%2E9%2016%2E4L193%2E6%2016%2E5L195%2E0%2016%2E6%27%20fill%3D%27none%27%20stroke%3D%27%23d9b93b%27%20stroke%2Dwidth%3D%2722%2E0%27%20stroke%2Dopacity%3D%270%2E4%27%20stroke%2Dlinecap%3D%27round%27%2F%3E%3C%2Fsvg%3E");
+  }
+}
+@media (max-width: 720px) {
+  :root { --margin-x: 32px; --text-x: 48px; --end: 18px; --hole-x: 7px; --size: 26px; }
+  nav { margin-left: -12px; }
+}
+
+* { box-sizing: border-box; }
+html { background: var(--desk); color-scheme: light dark; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font: var(--size)/48px "Squiggle Hand", "Bradley Hand", cursive; overflow-wrap: break-word; }
+
+.sheet {
+  position: relative; isolation: isolate; max-width: 700px; min-height: calc(100vh - 80px); margin: 40px auto;
+  padding: 0 var(--end) 0 var(--text-x); background: var(--paper) url(grain.svg);
+  box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 18px 40px -12px rgba(0,0,0,.3);
+}
+@media (max-width: 720px) { html { background: var(--paper); } .sheet { margin: 0; min-height: 100vh; box-shadow: none; } }
+.sheet::before, .sheet::after, .holes { content: ""; position: absolute; top: 0; bottom: 0; z-index: -1; pointer-events: none; }
+.sheet::before { left: 0; right: 0; background: var(--rule); -webkit-mask: url(rules.svg) 0 0 / 1000px 480px; mask: url(rules.svg) 0 0 / 1000px 480px; }
+.sheet::after { left: calc(var(--margin-x) - 3px); width: 12px; background: var(--margin-ink); -webkit-mask: url(margin.svg) 0 0 / 12px 960px; mask: url(margin.svg) 0 0 / 12px 960px; }
+.holes {
+  left: var(--hole-x); width: 20px;
+  background:
+    radial-gradient(circle at 11px 151px, var(--hole) 0 6.5px, transparent 7px),
+    radial-gradient(circle at 10px 150px, rgba(0,0,0,.45) 0 8.5px, rgba(255,255,255,.45) 9px 9.8px, transparent 10.4px);
+  background-size: 20px 576px;
+}
+
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; column-gap: 12px; padding-top: 48px; min-height: 96px; }
+.brand { display: flex; align-items: center; gap: 12px; margin: 0; height: 48px; }
+.brand img { width: 44px; height: 44px; border-radius: 10px; transform: rotate(-4deg); box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+nav { display: flex; gap: 6px; }
+nav a { position: relative; padding: 0 12px; color: var(--faded); background: none; }
+nav a[aria-current] { color: var(--ink); }
+.loop { position: absolute; left: 0; top: 0; width: 100%; height: 46px; overflow: visible; fill: none; stroke: var(--red); stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }
+
+h1 { position: relative; height: 144px; margin: 0; }
+.written { position: absolute; overflow: visible; }
+.written path { stroke-dasharray: 1 2; animation: write linear both; }
+@keyframes write { 0% { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .written path { animation: none; stroke-dasharray: none; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+p { margin: 0 0 48px; }
+h2 { position: relative; margin: 0; font-size: 1.24em; font-weight: normal; line-height: 48px; color: var(--red); }
+strong { font-weight: normal; }
+.date { color: var(--faded); }
+.lede strong { padding: 0 6px; background: var(--highlight) center / 100% 82% no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+a { color: var(--red); text-decoration: none; background: var(--underline) left bottom 0 / 100% 8px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+a:focus-visible { outline: 2px dashed var(--red); outline-offset: 2px; }
+
+.support h2 { padding-left: 42px; }
+.support h2::before, .support h2::after { content: ""; position: absolute; left: -4px; top: 5px; width: 36px; height: 36px; }
+.support h2::before { background: var(--ink); -webkit-mask: url(box.svg); mask: url(box.svg); }
+.support h2::after { background: var(--red); -webkit-mask: url(tick.svg); mask: url(tick.svg); }
+
+.sticky { position: relative; margin: 0 0 48px; padding: 24px 22px; background: var(--sticky); color: #3d3b38; transform: rotate(-1.2deg); box-shadow: 0 1px 1px rgba(0,0,0,.15), 0 10px 18px -8px rgba(0,0,0,.35); }
+.sticky::before { content: ""; position: absolute; top: -11px; left: 50%; width: 96px; height: 24px; margin-left: -48px; background: rgba(233,222,190,.78); transform: rotate(2.5deg); }
+.sticky p { margin: 0; }
+.sticky a { --underline: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww%2Ew3%2Eorg%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%208%2E0%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M2%2E0%204%2E9L3%2E3%204%2E9L5%2E0%204%2E9L6%2E8%204%2E9L9%2E0%204%2E9L11%2E3%204%2E9L13%2E7%204%2E9L16%2E3%204%2E9L19%2E0%204%2E9L21%2E7%204%2E9L24%2E4%204%2E9L27%2E1%204%2E9L29%2E7%204%2E9L32%2E3%204%2E9L34%2E7%204%2E9L37%2E0%204%2E8L39%2E3%204%2E8L41%2E7%204%2E8L44%2E0%204%2E7L46%2E3%204%2E7L48%2E7%204%2E6L51%2E0%204%2E6L53%2E3%204%2E5L55%2E7%204%2E5L58%2E0%204%2E4L60%2E3%204%2E4L62%2E7%204%2E3L65%2E0%204%2E3L67%2E3%204%2E2L69%2E7%204%2E2L72%2E0%204%2E2L74%2E3%204%2E1L76%2E7%204%2E1L79%2E0%204%2E1L81%2E3%204%2E1L83%2E7%204%2E0L86%2E0%204%2E0L88%2E3%204%2E0L90%2E7%204%2E0L93%2E0%203%2E9L95%2E3%203%2E9L97%2E7%203%2E9L100%2E0%203%2E9L102%2E3%203%2E9L104%2E7%203%2E9L107%2E0%203%2E9L109%2E3%203%2E9L111%2E7%204%2E0L114%2E0%204%2E0L116%2E3%204%2E0L118%2E7%204%2E0L121%2E0%204%2E0L123%2E3%204%2E0L125%2E7%204%2E1L128%2E0%204%2E1L130%2E3%204%2E1L132%2E7%204%2E1L135%2E0%204%2E0L137%2E3%204%2E0L139%2E7%204%2E0L142%2E0%203%2E9L144%2E3%203%2E9L146%2E7%203%2E9L149%2E0%203%2E8L151%2E3%203%2E8L153%2E7%203%2E7L156%2E0%203%2E7L158%2E3%203%2E7L160%2E7%203%2E6L163%2E0%203%2E6L165%2E3%203%2E6L167%2E7%203%2E6L170%2E3%203%2E6L172%2E9%203%2E6L175%2E6%203%2E7L178%2E3%203%2E7L181%2E0%203%2E7L183%2E7%203%2E8L186%2E3%203%2E8L188%2E7%203%2E9L191%2E0%203%2E9L193%2E2%203%2E9L195%2E0%204%2E0L196%2E7%204%2E0L198%2E0%204%2E0%27%20fill%3D%27none%27%20stroke%3D%27%23a8342a%27%20stroke%2Dwidth%3D%271%2E8%27%20stroke%2Dopacity%3D%270%2E8%27%20stroke%2Dlinecap%3D%27round%27%20vector%2Deffect%3D%27non%2Dscaling%2Dstroke%27%2F%3E%3C%2Fsvg%3E"); color: #a8342a; }
+
+footer { padding: 48px 0 96px; color: var(--faded); }
+footer p { margin: 0; }
+
+@media print { .sheet { box-shadow: none; margin: 0; } .holes { display: none; } }

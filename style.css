@@ -42,6 +42,7 @@ body { margin: 0; color: var(--ink); font: var(--size)/48px "Squiggle Hand", "Br
 
 header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; column-gap: 12px; padding-top: 48px; min-height: 96px; }
 .brand { display: flex; align-items: center; gap: 12px; margin: 0; height: 48px; }
+.brand a { display: flex; align-items: center; gap: 12px; color: inherit; background: none; }
 .brand img { width: 44px; height: 44px; border-radius: 10px; transform: rotate(-4deg); box-shadow: 0 2px 6px rgba(0,0,0,.2); }
 nav { display: flex; gap: 6px; }
 nav a { position: relative; padding: 0 12px; color: var(--faded); background: none; }
@@ -72,6 +73,15 @@ a:focus-visible { outline: 2px dashed var(--red); outline-offset: 2px; }
 .sticky::before { content: ""; position: absolute; top: -11px; left: 50%; width: 96px; height: 24px; margin-left: -48px; background: rgba(233,222,190,.78); transform: rotate(2.5deg); }
 .sticky p { margin: 0; }
 .sticky a { --underline: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww%2Ew3%2Eorg%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%208%2E0%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M2%2E0%204%2E9L3%2E3%204%2E9L5%2E0%204%2E9L6%2E8%204%2E9L9%2E0%204%2E9L11%2E3%204%2E9L13%2E7%204%2E9L16%2E3%204%2E9L19%2E0%204%2E9L21%2E7%204%2E9L24%2E4%204%2E9L27%2E1%204%2E9L29%2E7%204%2E9L32%2E3%204%2E9L34%2E7%204%2E9L37%2E0%204%2E8L39%2E3%204%2E8L41%2E7%204%2E8L44%2E0%204%2E7L46%2E3%204%2E7L48%2E7%204%2E6L51%2E0%204%2E6L53%2E3%204%2E5L55%2E7%204%2E5L58%2E0%204%2E4L60%2E3%204%2E4L62%2E7%204%2E3L65%2E0%204%2E3L67%2E3%204%2E2L69%2E7%204%2E2L72%2E0%204%2E2L74%2E3%204%2E1L76%2E7%204%2E1L79%2E0%204%2E1L81%2E3%204%2E1L83%2E7%204%2E0L86%2E0%204%2E0L88%2E3%204%2E0L90%2E7%204%2E0L93%2E0%203%2E9L95%2E3%203%2E9L97%2E7%203%2E9L100%2E0%203%2E9L102%2E3%203%2E9L104%2E7%203%2E9L107%2E0%203%2E9L109%2E3%203%2E9L111%2E7%204%2E0L114%2E0%204%2E0L116%2E3%204%2E0L118%2E7%204%2E0L121%2E0%204%2E0L123%2E3%204%2E0L125%2E7%204%2E1L128%2E0%204%2E1L130%2E3%204%2E1L132%2E7%204%2E1L135%2E0%204%2E0L137%2E3%204%2E0L139%2E7%204%2E0L142%2E0%203%2E9L144%2E3%203%2E9L146%2E7%203%2E9L149%2E0%203%2E8L151%2E3%203%2E8L153%2E7%203%2E7L156%2E0%203%2E7L158%2E3%203%2E7L160%2E7%203%2E6L163%2E0%203%2E6L165%2E3%203%2E6L167%2E7%203%2E6L170%2E3%203%2E6L172%2E9%203%2E6L175%2E6%203%2E7L178%2E3%203%2E7L181%2E0%203%2E7L183%2E7%203%2E8L186%2E3%203%2E8L188%2E7%203%2E9L191%2E0%203%2E9L193%2E2%203%2E9L195%2E0%204%2E0L196%2E7%204%2E0L198%2E0%204%2E0%27%20fill%3D%27none%27%20stroke%3D%27%23a8342a%27%20stroke%2Dwidth%3D%271%2E8%27%20stroke%2Dopacity%3D%270%2E8%27%20stroke%2Dlinecap%3D%27round%27%20vector%2Deffect%3D%27non%2Dscaling%2Dstroke%27%2F%3E%3C%2Fsvg%3E"); color: #a8342a; }
+
+/* Three phones taped to the page, each a little crooked. */
+.shots { display: flex; gap: 24px; margin: 0 calc(var(--end) * -1 + 14px) 72px calc(var(--text-x) * -1 + 40px); padding-top: 10px; }
+.shots figure { position: relative; flex: 1; margin: 0; }
+.shots figure:nth-child(1) { transform: rotate(-2.2deg); }
+.shots figure:nth-child(2) { transform: rotate(1.4deg) translateY(14px); }
+.shots figure:nth-child(3) { transform: rotate(-0.8deg) translateY(4px); }
+.shots img { display: block; width: 100%; height: auto; border-radius: 9% / 4.2%; box-shadow: 0 1px 2px rgba(0,0,0,.25), 0 12px 20px -8px rgba(0,0,0,.4); }
+.shots figure::before { content: ""; position: absolute; z-index: 1; top: -10px; left: 50%; width: 38%; height: 20px; margin-left: -19%; background: rgba(233,222,190,.82); transform: rotate(2deg); }
 
 footer { padding: 48px 0 96px; color: var(--faded); }
 footer p { margin: 0; }
